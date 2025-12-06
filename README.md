@@ -1,4 +1,4 @@
-# 3 Minute Reset
+# Drift
 
 A mindfulness app that delivers personalized 3-minute reset videos based on your current mood.
 
@@ -21,36 +21,32 @@ A mindfulness app that delivers personalized 3-minute reset videos based on your
 ### Prerequisites
 
 - Node.js 18+
-- Expo CLI (`npm install -g expo-cli`)
+- pnpm
 - iOS Simulator (Xcode) or Expo Go app
-- Supabase account
+- Supabase account (or local via Docker)
 
 ### Setup
 
 1. **Clone and install dependencies**
    ```bash
-   npm install
+   pnpm install
    ```
 
-2. **Set up Supabase**
-   - Create a new Supabase project
-   - Run the schema in `supabase/schema.sql` in the SQL Editor
-   - Run the seed data in `supabase/seed.sql` (optional, for testing)
-   - Create a Storage bucket called `videos` (if hosting your own)
+2. **Set up Supabase (Local)**
+   ```bash
+   pnpm run db:start
+   ```
+   This runs migrations and seeds test data automatically.
 
 3. **Configure environment**
    ```bash
    cp .env.example .env
    ```
-   Edit `.env` with your Supabase credentials:
-   ```
-   EXPO_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-   EXPO_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-   ```
+   For local development, the `.env` is auto-configured when you run `db:start`.
 
 4. **Start the app**
    ```bash
-   npm start
+   pnpm start
    ```
    Press `i` for iOS simulator or scan QR with Expo Go.
 
@@ -72,9 +68,20 @@ A mindfulness app that delivers personalized 3-minute reset videos based on your
 │   ├── store.ts          # Zustand state
 │   └── utils.ts          # Helper functions
 └── supabase/             # Database setup
-    ├── schema.sql        # Table definitions
+    ├── migrations/       # SQL migrations
     └── seed.sql          # Test data
 ```
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `pnpm start` | Start Expo dev server |
+| `pnpm run ios` | Start on iOS simulator |
+| `pnpm run db:start` | Start local Supabase |
+| `pnpm run db:stop` | Stop local Supabase |
+| `pnpm run db:reset` | Reset database (re-run migrations + seed) |
+| `pnpm run db:studio` | Open Supabase Studio |
 
 ## Database Schema
 
@@ -106,4 +113,3 @@ Edit `tailwind.config.js` to customize the color palette:
 ## License
 
 MIT
-

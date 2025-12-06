@@ -1,13 +1,13 @@
 {
   "expo": {
-    "name": "3 Minute Reset",
-    "slug": "3-minute-reset",
+    "name": "Drift",
+    "slug": "drift",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
-    "scheme": "three-second-reset",
+    "scheme": "drift",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
@@ -15,7 +15,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.threesecond.reset"
+      "bundleIdentifier": "com.drift.mindfulness"
     },
     "android": {
       "adaptiveIcon": {
@@ -24,7 +24,7 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.threesecond.reset"
+      "package": "com.drift.mindfulness"
     },
     "web": {
       "favicon": "./assets/favicon.png",

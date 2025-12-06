@@ -1,5 +1,5 @@
 {
-  "name": "3-second-reset",
+  "name": "drift",
   "version": "1.0.0",
   "main": "index.ts",
   "scripts": {
